@@ -14,6 +14,8 @@ A free, open-source hobby project for preserving historical Ultima Online Razor 
 
 ## Review and security
 
+Browse the [selected source and notices](source-preview/README.md), including the installer, runtime provisioning, cleanup, playback and export code. The preview is not a full buildable distribution.
+
 See [Security verification](SECURITY_VERIFICATION.md) for the exact candidate hash, public VirusTotal reports, independent sandbox findings and limitations. The unsigned installer may encounter Windows reputation-based warnings or application-control blocks; antivirus detections are a separate matter. Three antivirus labels remain under investigation. No universal security certification is claimed.
 
 Original project contributions are licensed under GPL-3.0-only; third-party components retain their respective licenses. No original game assets, private recordings, or executable download is included in this preview. This is an unofficial project, not affiliated with Ultima Online, Razor or ClassicUO. There is no charge for the project.
