@@ -4,6 +4,12 @@ A free, open-source hobby project for preserving historical Ultima Online Razor 
 
 **Status: source-only community review preview.** The Windows application has been built and tested privately. The executable is not yet available for public download. This is a partial, non-buildable source preview, not the final corresponding-source distribution.
 
+## Video demonstration
+
+[![Watch the Offline RPV Player demonstration on YouTube](https://img.youtube.com/vi/7FDTTNiMoiQ/hqdefault.jpg)](https://www.youtube.com/watch?v=7FDTTNiMoiQ)
+
+[Watch the demonstration on YouTube](https://www.youtube.com/watch?v=7FDTTNiMoiQ) — a short walkthrough of the desktop interface and RPV playback features.
+
 ## Features of the tested application
 
 - Offline playback using separately supplied compatible Ultima Online assets.
