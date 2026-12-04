@@ -1,10 +1,10 @@
 # Security verification — Offline RPV Player 1.0.3
 
-**Status: review in progress. No claim of universal malware clearance.** The Windows installer is not digitally signed. The exact tested installer has not yet been approved for public binary distribution. Windows security behavior depends on the system's configuration.
+**Status: published unsigned release; unresolved security findings.** The project owner elected to publish despite the remaining detections. This is not independent security clearance. Windows security behavior depends on the system's configuration.
 
 ## Exact file reviewed
 
-- File: Offline_RPV_Player_Setup_1.0.3_ReinstallFix_TEST.exe
+- Published file: Offline_RPV_Player_Setup_1.0.3.exe (original tested filename: Offline_RPV_Player_Setup_1.0.3_ReinstallFix_TEST.exe; identical bytes)
 - Size: 16,736,250 bytes
 - SHA-256: `216fa9b7d36664fc9adfc6c7f0a9641e9ff3e1dbb7d0a60f42648e4314ef5054`
 - [VirusTotal detection report](https://www.virustotal.com/gui/file/216fa9b7d36664fc9adfc6c7f0a9641e9ff3e1dbb7d0a60f42648e4314ef5054/detection)
@@ -32,7 +32,7 @@ The installer checks for existing compatible Python and .NET runtimes, installs 
 
 ## Review and disclosure
 
-We welcome independent source review and reproducible findings. Please identify the exact file SHA-256, security product, detection name and relevant event details. Do not attach personal recordings, credentials or quarantined files to public issues. Further security evidence will be added as available, including unfavorable findings. The project is free and open source; paid signing is not a release prerequisite. Unsigned software may be blocked by Windows. The installer remains withheld pending review.
+We welcome independent source review and reproducible findings. Please identify the exact file SHA-256, security product, detection name and relevant event details. Do not attach personal recordings, credentials or quarantined files to public issues. Further security evidence will be added as available, including unfavorable findings. The project is free and open source; paid signing is not a release prerequisite. Unsigned software may be blocked by Windows. The installer is publicly available; the owner reported that a repeat VirusTotal analysis still flagged the same three vendors. No vendor confirmation of false positives has been received.
 
 
 ## Focused certificate-store investigation — December 3, 2026
@@ -47,4 +47,4 @@ No new executable was built. The three antivirus detections remain unexplained b
 
 Public [standalone source tests](https://github.com/ksinelli/Ultima-Online-RPV-Player/actions/runs/47158065141) passed all 15 tests, including four encoder quality modes. These are historical component tests, not a security certification of the complete desktop installer.
 
-The developer's test records and public report links are supplied for independent review. Please distinguish the unsigned installer candidate from the publicly available source.
+The developer's test records and public report links are supplied for independent review. GitHub's published asset digest matches the tested installer SHA-256 above. This verifies identity, not safety.
