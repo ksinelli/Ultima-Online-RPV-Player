@@ -14,7 +14,7 @@
 
 | Assessment | Result |
 | --- | --- |
-| Defender, two targeted scans with real-time protection enabled | No detections reported |
+| Defender, three targeted reviews with real-time protection enabled | No detections reported |
 | VirusTotal antivirus scan | 3/69 vendors flagged the file |
 | Flagging vendors | Google (Detected), Ikarus (Trojan.WinGo.Agent), Skyhigh (BehavesLike.Win32.ObfuscatedPoly.wc) |
 | Zenbox sandbox | Non Malicious, score 3/100 |
@@ -33,3 +33,18 @@ The installer checks for existing compatible Python and .NET runtimes, installs 
 ## Review and disclosure
 
 We welcome independent source review and reproducible findings. Please identify the exact file SHA-256, security product, detection name and relevant event details. Do not attach personal recordings, credentials or quarantined files to public issues. Further security evidence will be added as available, including unfavorable findings. The project is free and open source; paid signing is not a release prerequisite. Unsigned software may be blocked by Windows. The installer remains withheld pending review.
+
+
+## Focused certificate-store investigation — December 3, 2026
+
+An isolated Windows GitHub Actions job verified the exact installer hash, confirmed Defender real-time protection, scanned it, installed and uninstalled it. Both processes returned exit code 0; Defender reported no detections.
+
+The downloaded evidence artifact was independently verified against its published SHA-256. The CurrentUser and LocalMachine Root, CA, AuthRoot, TrustedPublisher, Disallowed and My certificate stores showed **zero certificate additions or removals** at the measured before-scan, before-install, after-install and final checkpoints.
+
+The 282 recorded Windows CAPI2 events were attributed to pwsh.exe (252), MsMpEng.exe (13), python.exe (12) and lsass.exe (5). All four explicit CertificateStore events were Python read-only requests for ROOT or CA stores and returned invalid-parameter errors. This is evidence against unauthorized persistent certificate installation in this test, not a definitive explanation of CAPE's original alert. It cannot exclude transient activity or establish process-injection attribution.
+
+No new executable was built. The three antivirus detections remain unexplained by vendor determinations. Additional vendor review is appropriate; code signing is not a substitute for security review.
+
+Public [standalone source tests](https://github.com/ksinelli/Ultima-Online-RPV-Player/actions/runs/47158065141) passed all 15 tests, including four encoder quality modes. These are historical component tests, not a security certification of the complete desktop installer.
+
+The developer's test records and public report links are supplied for independent review. Please distinguish the unsigned installer candidate from the publicly available source.
